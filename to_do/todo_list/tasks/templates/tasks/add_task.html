@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Task</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="container mx-auto p-4">
+        <img src="gt.jpg" alt="None">
+        <h1 class="text-3xl font-bold text-center mb-6 text-blue-600">Add New Task</h1>
+        <form method="post" class="bg-white p-6 rounded-lg shadow-md max-w-md mx-auto">
+            {% csrf_token %}
+            <div class="mb-4">
+                <label for="title" class="block text-gray-700 font-bold mb-2">Task Title:</label>
+                <input type="text" name="title" id="title" required class="w-full p-2 border rounded">
+            </div>
+            <div class="mb-4">
+                <label for="description" class="block text-gray-700 font-bold mb-2">Description:</label>
+                <textarea name="description" id="description" class="w-full p-2 border rounded"></textarea>
+            </div>
+            <div class="mb-4">
+                <label for="deadline" class="block text-gray-700 font-bold mb-2">Deadline:</label>
+                <input type="datetime-local" name="deadline" id="deadline" class="w-full p-2 border rounded">
+            </div>
+            <div class="flex justify-between">
+                <br>
+                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Add Task</button>
+                <a href="{% url 'task_list' %}" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Back to List</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
